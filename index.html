@@ -56,7 +56,7 @@ header{display:flex;align-items:center;justify-content:center;position:relative;
 footer{border-top:2.5px solid var(--ink);margin-top:26px;padding:16px 16px 28px;text-align:center}
 #maker{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 16px;max-width:520px;text-align:left}
 #maker svg{flex:none;width:76px;height:76px;fill:none;stroke:#111;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#maker p{margin:0}#maker a{color:inherit}
+#maker .hair{fill:#fff;stroke-width:1.5}#maker p{margin:0}#maker a{color:inherit}
 footer .fine{max-width:70ch;margin:0 auto}
 #help{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
 #hbox{background:#fff;width:100%;max-width:460px;max-height:100%;overflow:auto;padding:18px 20px;box-shadow:5px 6px 0 #ccc}
@@ -85,10 +85,10 @@ header,#tabs{grid-column:1/-1}h1{font-size:40px}#board{grid-column:1;grid-row:3/
 
 </main>
 <footer>
-<div id="maker"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 47Q19 66 40 68Q61 66 60 46Q61 27 40 26Q20 27 20 47Z"/><path d="M19 45C8 45 8 33 16 33C7 27 14 16 22 21C20 10 33 7 36 15C40 5 53 8 52 17C61 12 69 21 62 28C72 30 71 43 61 44M19 45C25 45 26 37 20 36M22 21C29 21 31 30 24 32M36 15C42 18 40 28 33 27M52 17C51 26 43 27 42 22M62 28C55 26 50 32 55 36M61 44C56 43 56 38 60 37"/><path d="M32 46v3M48 46v3M32 56Q40 63 48 56"/></svg>
-<!-- EDIT ME: put your name in place of XYZ, and your link in place of the # in href -->
-<p>This game was created by XYZ. Any feedback or suggestions? <a href="#">Reach out!</a></p></div>
-<p class="fine">Font: <a href="https://github.com/ipython/xkcd-font">xkcd Script</a>, copyright ipython/xkcd-font contributors, used under <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>, which also disclaims warranties. Changed: cut down to the characters used here. This game is a non-commercial fan project, not made or endorsed by xkcd.</p></footer>
+<div id="maker"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M19 46Q18 67 40 68Q62 67 61 46Q61 25 40 25Q19 25 19 46Z"/><g class="hair"><path d="M68.8 57.3A3.6 3.6 0 0 1 63.7 55.6A3.6 3.6 0 0 1 66.1 51.2A3.6 3.6 0 0 1 69.7 54.1Q69.2 53.2 66.1 54.1"/><path d="M70.2 49.3A3.9 3.9 0 0 1 65.8 45.5A3.9 3.9 0 0 1 70.1 42.2A3.9 3.9 0 0 1 72.4 46.6Q71.9 45.0 69.5 45.1"/><path d="M70.9 37.8A3.5 3.5 0 0 1 68.7 42.4A3.5 3.5 0 0 1 64.8 39.6A3.5 3.5 0 0 1 68.0 36.6Q68.9 37.0 68.3 39.8"/><path d="M62.3 28.4A3.5 3.5 0 0 1 67.5 29.1A3.5 3.5 0 0 1 66.1 33.8A3.5 3.5 0 0 1 62.1 31.6Q64.5 30.3 65.2 31.5"/><path d="M58.2 21.5A3.8 3.8 0 0 1 63.3 23.8A3.8 3.8 0 0 1 60.4 28.1A3.8 3.8 0 0 1 57.0 24.7Q59.5 23.8 60.0 24.4"/><path d="M57.3 17.7A4.0 4.0 0 0 1 56.9 23.6A4.0 4.0 0 0 1 51.5 22.3A4.0 4.0 0 0 1 53.6 17.7Q55.1 18.2 54.7 20.4"/><path d="M49.2 13.4A4.0 4.0 0 0 1 49.6 19.4A4.0 4.0 0 0 1 44.1 18.7A4.0 4.0 0 0 1 45.7 13.8Q47.3 14.3 47.0 16.6"/><path d="M38.6 19.3A3.4 3.4 0 0 1 37.0 14.5A3.4 3.4 0 0 1 41.7 13.9A3.4 3.4 0 0 1 41.5 18.2Q41.7 16.2 40.3 15.4"/><path d="M29.7 15.9A3.5 3.5 0 0 1 34.4 13.6A3.5 3.5 0 0 1 35.7 18.3A3.5 3.5 0 0 1 31.2 18.6Q33.2 16.6 33.1 16.4"/><path d="M25.6 24.5A3.6 3.6 0 0 1 21.2 21.4A3.6 3.6 0 0 1 24.7 17.9A3.6 3.6 0 0 1 27.3 21.7Q26.9 20.4 24.7 20.7"/><path d="M15.6 23.2A3.6 3.6 0 0 1 20.7 21.6A3.6 3.6 0 0 1 21.2 26.5A3.6 3.6 0 0 1 16.8 26.2Q18.9 24.3 19.6 23.8"/><path d="M12.3 28.1A3.9 3.9 0 0 1 18.1 28.4A3.9 3.9 0 0 1 16.9 33.7A3.9 3.9 0 0 1 12.3 31.6Q14.8 30.2 14.9 30.4"/><path d="M10.9 34.8A3.3 3.3 0 0 1 15.0 37.5A3.3 3.3 0 0 1 11.9 40.8A3.3 3.3 0 0 1 9.4 37.4Q11.7 36.7 12.6 38.7"/><path d="M9.5 50.0A3.3 3.3 0 0 1 7.5 45.6A3.3 3.3 0 0 1 11.9 44.5A3.3 3.3 0 0 1 12.2 48.7Q12.2 46.7 11.1 47.3"/><path d="M13.3 50.5A3.8 3.8 0 0 1 14.6 56.0A3.8 3.8 0 0 1 9.4 56.3A3.8 3.8 0 0 1 10.0 51.5Q11.8 51.8 11.4 53.5"/><path d="M66.2 47.4A3.6 3.6 0 0 1 62.9 51.6A3.6 3.6 0 0 1 59.6 47.9A3.6 3.6 0 0 1 63.5 45.6Q64.1 45.9 62.4 47.5"/><path d="M60.3 45.4A3.9 3.9 0 0 1 60.5 39.6A3.9 3.9 0 0 1 65.8 40.8A3.9 3.9 0 0 1 63.8 45.3Q64.3 42.9 62.5 41.7"/><path d="M64.1 35.8A3.5 3.5 0 0 1 59.2 37.3A3.5 3.5 0 0 1 58.7 32.5A3.5 3.5 0 0 1 63.1 32.9Q63.0 32.7 60.2 34.0"/><path d="M53.8 29.9A3.3 3.3 0 0 1 57.5 26.7A3.3 3.3 0 0 1 59.9 30.6A3.3 3.3 0 0 1 55.9 32.1Q57.5 29.9 56.7 30.5"/><path d="M49.9 27.6A3.9 3.9 0 0 1 51.8 22.2A3.9 3.9 0 0 1 56.5 24.8A3.9 3.9 0 0 1 53.3 28.6Q54.3 26.1 54.0 25.5"/><path d="M44.0 24.3A3.3 3.3 0 0 1 46.0 19.8A3.3 3.3 0 0 1 49.8 22.3A3.3 3.3 0 0 1 46.9 25.3Q47.9 23.0 46.6 23.3"/><path d="M39.4 24.8A3.3 3.3 0 0 1 36.4 20.9A3.3 3.3 0 0 1 40.5 18.9A3.3 3.3 0 0 1 41.7 22.9Q41.6 21.2 39.0 21.0"/><path d="M36.9 22.8A3.4 3.4 0 0 1 32.1 24.5A3.4 3.4 0 0 1 31.4 19.9A3.4 3.4 0 0 1 35.7 20.0Q35.7 19.9 34.3 21.9"/><path d="M24.4 22.5A4.0 4.0 0 0 1 30.1 24.2A4.0 4.0 0 0 1 27.6 29.1A4.0 4.0 0 0 1 23.6 26.0Q26.1 24.9 27.2 26.2"/><path d="M25.2 27.5A3.5 3.5 0 0 1 24.6 32.6A3.5 3.5 0 0 1 20.1 31.3A3.5 3.5 0 0 1 22.1 27.4Q23.4 27.7 23.4 30.7"/><path d="M16.1 31.8A3.9 3.9 0 0 1 21.7 33.1A3.9 3.9 0 0 1 19.6 38.1A3.9 3.9 0 0 1 15.4 35.3Q18.0 34.1 19.0 34.9"/><path d="M19.5 40.2A3.5 3.5 0 0 1 17.4 44.9A3.5 3.5 0 0 1 13.4 42.2A3.5 3.5 0 0 1 16.6 39.0Q17.5 39.4 17.1 41.1"/><path d="M19.8 50.2A3.8 3.8 0 0 1 14.5 52.4A3.8 3.8 0 0 1 13.5 47.2A3.8 3.8 0 0 1 18.3 47.1Q18.2 47.1 16.8 48.6"/><path d="M57.9 38.6A3.3 3.3 0 0 1 53.3 36.7A3.3 3.3 0 0 1 55.8 32.8A3.3 3.3 0 0 1 58.9 35.7Q58.6 34.7 56.5 35.8"/><path d="M56.6 31.1A3.5 3.5 0 0 1 52.5 34.2A3.5 3.5 0 0 1 50.4 29.9A3.5 3.5 0 0 1 54.6 28.7Q54.9 28.9 53.8 30.3"/><path d="M48.4 24.9A3.9 3.9 0 0 1 51.0 30.2A3.9 3.9 0 0 1 45.8 31.7A3.9 3.9 0 0 1 45.3 26.7Q47.4 26.7 48.2 28.9"/><path d="M40.4 30.5A3.8 3.8 0 0 1 39.5 24.9A3.8 3.8 0 0 1 44.8 25.0A3.8 3.8 0 0 1 43.8 29.7Q44.1 27.4 42.9 27.6"/><path d="M40.4 27.4A3.3 3.3 0 0 1 36.0 29.5A3.3 3.3 0 0 1 34.8 25.1A3.3 3.3 0 0 1 39.0 24.8Q39.1 24.7 37.3 26.7"/><path d="M29.0 31.1A3.4 3.4 0 0 1 29.2 26.1A3.4 3.4 0 0 1 33.8 27.1A3.4 3.4 0 0 1 32.1 31.1Q32.7 28.8 31.7 28.6"/><path d="M30.6 32.9A4.0 4.0 0 0 1 24.8 33.7A4.0 4.0 0 0 1 25.0 28.3A4.0 4.0 0 0 1 29.9 29.4Q29.6 29.2 27.2 30.7"/><path d="M20.3 37.1A3.5 3.5 0 0 1 24.1 33.6A3.5 3.5 0 0 1 26.7 37.6A3.5 3.5 0 0 1 22.6 39.3Q24.2 37.0 24.5 36.1"/></g><path d="M33 45v3M47 45v3M33 55Q40 61 47 55"/></svg>
+<!-- EDIT ME: put your name in place of XYZ, and your link in place of the # in href, then add target="_blank" after it so it opens in a new tab -->
+<p>Hi, I'm Adi. Any feedback or suggestions? <a href="https://adithyanarayan101.github.io/">Reach out!</a></p></div>
+<p class="fine">Font: <a target="_blank" rel="noopener" href="https://github.com/ipython/xkcd-font">xkcd Script</a>, copyright ipython/xkcd-font contributors, used under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>, which also disclaims warranties. Changed: cut down to the characters used here. This game is a non-commercial fan project, not made or endorsed by xkcd.</p></footer>
 <div id="help" hidden><div id="hbox" class="rough" role="dialog" aria-modal="true" aria-labelledby="ht"><h2 id="ht"></h2><ul id="hl"></ul><button id="hx" class="rough">Got it</button></div></div>
 <script>
 // ---------- holes. f returns velocity; n = no-go radius around the hole ----------
@@ -161,7 +161,7 @@ function randomHole(){
 // ---------- equation reader. Counts symbols; brackets and × are free ----------
 var FN={sin:S,cos:C,tan:Math.tan,exp:Math.exp,sqrt:Math.sqrt,abs:Math.abs,ln:Math.log};
 function parse(src){
- var t=String(src).toLowerCase().replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/\*\*/g,'^').replace(/\s+/g,''),k=[],m,i=0,n=0,re=/^(sin|cos|tan|exp|sqrt|abs|ln|pi|\d+\.?\d*|\.\d+|[xye()+\-*\/^])/;
+ var t=String(src).toLowerCase().replace(/[−–—]/g,'-').replace(/[×·•]/g,'*').replace(/÷/g,'/').replace(/\*\*/g,'^').replace(/\s+/g,''),k=[],m,i=0,n=0,re=/^(sin|cos|tan|exp|sqrt|abs|ln|pi|\d+\.?\d*|\.\d+|[xye()+\-*\/^])/;
  if(!t)t='0';
  while(t){m=re.exec(t);if(!m)return null;k.push(m[1]);t=t.slice(m[1].length)}
  k.forEach(function(q){if(!/^[()*]$/.test(q))n++});
@@ -302,11 +302,13 @@ function tag(c,z){ // name, nudged off the axes
  var q=z[2]*U,x=X(z[0]),y=Y(z[1]);if(Math.abs(z[1])<.35)y-=q*.45;if(Math.abs(z[0])<.35&&z[2]<1)y=Y(z[1])+(z[1]>0?-1:1)*q*.3;
  fnt(c,Math.max(13,Math.min(19,q*.6)));c.textAlign='center';c.textBaseline='middle';c.fillStyle='#1d4f88';c.lineJoin='round';c.strokeStyle='#e3eefa';c.lineWidth=5;c.strokeText(z[3],x,y);c.fillText(z[3],x,y)}
 function path(p,a,b){g.beginPath();g.moveTo(X(p[a][0]),Y(p[a][1]));for(var i=a+1;i<=b;i++)g.lineTo(X(p[i][0]),Y(p[i][1]));}
-function field(){
- for(var x=-4.5;x<5;x++)for(var y=-4.5;y<5;y++){var v=lv.f(x,y),m=Math.hypot(v[0],v[1]);if(m<.02)continue;
-  var l=U*(.2+.55*m/(m+1.5)),a=Math.atan2(-v[1],v[0]),cx=X(x),cy=Y(y),x2=cx+C(a)*l/2,y2=cy+S(a)*l/2;
-  g.strokeStyle='#2f6fb5';g.lineWidth=1.7;g.beginPath();g.moveTo(cx-C(a)*l/2,cy-S(a)*l/2);g.lineTo(x2,y2);
-  g.moveTo(x2-C(a-.5)*6,y2-S(a-.5)*6);g.lineTo(x2,y2);g.lineTo(x2-C(a+.5)*6,y2-S(a+.5)*6);g.stroke()}
+function field(){ // one arrow every half unit; longer = faster
+ g.strokeStyle='#2f6fb5';g.lineWidth=W<460?1.1:1.4;g.beginPath();
+ for(var x=-4.75;x<5;x+=.5)for(var y=-4.75;y<5;y+=.5){var v=lv.f(x,y),m=Math.hypot(v[0],v[1]);if(!(m>.02&&m<1e9))continue;
+  var l=U*(.17+.26*m/(m+1.5)),h=Math.min(U*.13,l*.45),a=Math.atan2(-v[1],v[0]),cx=X(x),cy=Y(y),x2=cx+C(a)*l/2,y2=cy+S(a)*l/2;
+  g.moveTo(cx-C(a)*l/2,cy-S(a)*l/2);g.lineTo(x2,y2);
+  g.moveTo(x2-C(a-.55)*h,y2-S(a-.55)*h);g.lineTo(x2,y2);g.lineTo(x2-C(a+.55)*h,y2-S(a+.55)*h)}
+ g.stroke();
 }
 function draw(){
  if(!bg||!lv)return;g.clearRect(0,0,W,W);g.drawImage(bg,0,0,W,W);g.lineCap=g.lineJoin='round';
@@ -332,7 +334,7 @@ function draw(){
 // ---------- play ----------
 var HELP=[
 ["Aim the ball",["The equation is the ball's velocity at every point on the grid.","Tap to place the ball. Drag anywhere to fine-tune it.","Start outside the red circle, then press Release.","Touching the hole at any speed counts. Leave the grid and the ball is gone.","The small number under each hole is your fewest tries."]],
-["Write the equation",["Type a velocity for the ball. Tap dx/dt or dy/dt to choose which one you're editing.","If there's more than one ball, they all follow the same equation and all have to go in.","Stay out of the ponds, the bees and the geese.","You can use x, y, numbers, + − * / ^, sin, cos, exp, sqrt and abs.","Your score is how many symbols you use, and low is good. Brackets and * are free.","The small number under each hole is your fewest symbols."]],
+["Write the equation",["Give the ball a velocity. Use the buttons, or tap dx/dt or dy/dt to type with your keyboard.","If there's more than one ball, they all follow the same equation and all have to go in.","Stay out of the ponds, the bees and the geese.","You can use x, y, numbers, + − * / ^, sin, cos, exp, sqrt and abs.","Your score is how many symbols you use, and low is good. Brackets and * are free.","The small number under each hole is your fewest symbols."]],
 ["Dig the hole",["The equation is the ball's velocity. Work out where the ball will go.","Tap to place the hole there. Drag anywhere to fine-tune it.","The hole has to be outside the red circle. Then press Release.","If you miss, the equation stays but the ball gets a new start. Old trails are clues.","The small number under each hole is your fewest tries."]]];
 function help(on){if(on){$('ht').textContent=HELP[M][0];$('hl').innerHTML=HELP[M][1].map(function(t){return'<li>'+t+'</li>'}).join('')}$('help').hidden=!on;$(on?'hx':'q').focus()}
 var act=null;
@@ -349,6 +351,9 @@ function card(){
  $('card').innerHTML=LIST[M].map(function(h,i){return'<button class="rough'+(i==cur?' on':'')+'" data-i="'+i+'" aria-label="Hole '+(i+1)+(b[i]?', best '+(+b[i]):'')+'">'+(i+1)+'<small>'+(+b[i]||'–')+'</small></button>'}).join('')+'<button class="rough rnd'+(cur<0?' on':'')+'" data-i="-1">Random hole</button>';
  [].forEach.call($('tabs').children,function(t,i){t.className='rough'+(i==M?' on':'');t.setAttribute('aria-pressed',i==M)});
  $('pad').hidden=M!=1;document.body.className=M==1?'eqm':'';
+ var m=$('board').parentNode; // equation mode: grid, comment, equation, Release, keys
+ if(M==1&&$('board').nextElementSibling!=$('say')){m.insertBefore($('say'),$('ctl'));m.insertBefore($('eq'),$('ctl'))}
+ if(M!=1&&$('eq').nextElementSibling!=$('board')){m.insertBefore($('eq'),$('board'));m.insertBefore($('say'),$('pad'))}
 }
 function legal(x,y,o,n){ // clamp to grid, push out of the no-go circle around o
  o=o||lv.h;n=n||lv.n;
@@ -372,9 +377,11 @@ function load(i){
  else{var d=i<0?randomDig():DIG[i];lv={e:d.e,f:d.f,t:d.t,n:3,h:[0,0]};lv.st=starts(lv);newStart()}
  if(M==1){
   var q=(i>=0&&mem[1].q[i])||['1','0'];
-  $('eq').innerHTML='<label>dx/dt =<input id="dx" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60"></label><label>dy/dt =<input id="dy" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="60"></label>';
+  $('eq').innerHTML='<label>dx/dt =<input id="dx" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="60"></label><label>dy/dt =<input id="dy" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="60"></label>';
   $('dx').value=q[0];$('dy').value=q[1];focusOn($('dx'));
-  ['dx','dy'].forEach(function(k){var f=$(k);f.onfocus=function(){focusOn(f)};f.oninput=edited;f.onkeydown=function(e){if(e.key=='Enter'){e.preventDefault();won?$('next').click():release()}}});
+  ['dx','dy'].forEach(function(k){var f=$(k);f.onfocus=function(){focusOn(f)};f.oninput=function(){f.dataset.used=1;edited()};
+   // tapping a line brings up the device keyboard; the on-page keys keep it away
+   f.addEventListener('pointerdown',function(){if(f.getAttribute('inputmode')=='none'){f.setAttribute('inputmode','text');if(document.activeElement==f)f.blur()}});f.onkeydown=function(e){if(e.key=='Enter'){e.preventDefault();won?$('next').click():release()}}});
  }else $('eq').innerHTML='<div>dx/dt = '+lv.e[0]+'</div><div>dy/dt = '+lv.e[1]+'</div>';
  say(lv.t);card();ui();size();save();
 }
@@ -386,7 +393,7 @@ function edited(){ // changing the equation after a win lets you go for a shorte
 function release(){
  if(run||won)return;var f=lv.f,sym=0;
  if(M==1){var p=eqs();if(!p[0]||!p[1])return say("I can't read d"+(p[0]?'y':'x')+"/dt. Is a bracket or a number missing?",'sad');
-  f=function(x,y){return[p[0].f(x,y),p[1].f(x,y)]};lv.f=f;sym=p[0].n+p[1].n;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
+  f=function(x,y){return[p[0].f(x,y),p[1].f(x,y)]};lv.f=f;sym=p[0].n+p[1].n;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();$('board').scrollIntoView({block:'nearest'})}
  tries++;run={rs:balls.map(function(b){return trace(f,b[0],b[1],lv.h,1,lv.haz,M==1?1e-3:0)}),i:balls.map(function(){return 0}),t:0,last:0,sym:sym};
  say(M==1&&balls.length>1?pick(["Go, little guys.","And they're off."]):pick(["Go, little guy.","And it's off.","Physics, take the wheel.","No take-backs."]),'wait');ui();
  if(calm||run.rs.every(function(r){return r.p.length<2}))return finish();
@@ -433,7 +440,7 @@ $('pad').innerHTML=KEYS.map(function(k){return'<button class="rough'+(/^[\d.xy]$
 $('pad').addEventListener('mousedown',function(e){e.preventDefault()});
 $('pad').onclick=function(e){
  var b=e.target.closest('button');if(!b||!act||run)return;var k=b.dataset.k,v=act.value,s=act.selectionStart,t=act.selectionEnd,m;if(s==null)s=t=v.length;
- if(document.activeElement!=act&&!act.dataset.used){s=0;t=v.length}act.dataset.used=1; // first key replaces the old text
+ if(document.activeElement!=act&&!act.dataset.used){s=0;t=v.length}act.dataset.used=1;act.setAttribute('inputmode','none'); // first key replaces the old text
  if(k=='left'||k=='right'){s=Math.max(0,Math.min(v.length,(k=='left'?s-1:t+1)));act.focus();act.setSelectionRange(s,s);return}
  if(k=='clear'){v='';s=0}
  else if(k=='del'){if(s==t){m=/(sin|cos|exp|sqrt)\($/.exec(v.slice(0,s));s=Math.max(0,s-(m?m[0].length:1))}v=v.slice(0,s)+v.slice(t)}
