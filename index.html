@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Flow field golf</title>
-<meta name="claude:search" content="A hand-drawn math golf game in a stick-figure webcomic style, with three modes on an x-y grid. Aim the ball: read a pair of differential equations and pick the starting point. Write the equation: type a flow that steers one or more balls around ponds and bees into the hole in few symbols. Dig the hole: predict where the ball will go. Has handmade and random holes. Also: vector field puzzle, dynamical systems game.">
+<meta name="claude:search" content="A hand-drawn math golf game in a stick-figure webcomic style, with four modes on an x-y grid. Three holes: one equation, three targets, one ball each. Aim the ball: read a pair of differential equations and pick the starting point. Write the equation: type a flow that steers one or more balls around ponds and bees into the hole in few symbols. Dig the hole: predict where the ball will go. Has handmade and random holes. Also: vector field puzzle, dynamical systems game.">
 <meta name="description" content="A stick-figure golf game played with differential equations. Aim the ball, write the equation or dig the hole.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='12' cy='28' rx='8' ry='3'/%3E%3Cpath d='M12 28V3l14 6-14 6' fill='%23d8271c' stroke='%23111' stroke-width='2.5'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,8 +21,10 @@ button:disabled{color:#767676;border-color:#aaa;cursor:default;background:#fff}
 #eq{text-align:center;font-size:clamp(21px,6vw,28px);line-height:1.4;padding:6px 10px}
 #eq sup{font-size:.62em;line-height:0}
 #eq div{white-space:nowrap}
-#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#tabs button{padding:6px 4px;line-height:1.1}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#tabs button{padding:6px 2px;line-height:1.1}
+@media(max-width:480px){#tabs button{font-size:15px}}
+#prog{font-size:16px;line-height:1.3;color:var(--grey)}
 #tabs .on{background:#111;color:#fff}
 #eq label{display:flex;align-items:center;gap:8px;white-space:nowrap}
 #eq label+label{margin-top:4px}
@@ -48,6 +50,7 @@ canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
 #card button{width:44px;padding:0;position:relative;line-height:1.05}
 #card button small{display:block;font-size:13px;color:var(--grey)}
 #card button.on{background:#111;color:#fff}#card button.on small{color:#fff}
+#sf{border:0;background:none;padding:6px 8px;min-height:44px;margin:-8px 0;text-decoration:underline;color:var(--ink)}#eq #prog{white-space:normal}#saved h2{font-size:19px;font-weight:400;margin:16px 0 6px}#sl{display:grid;gap:7px}#sl button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}#sl small{font-size:15px;color:var(--grey);white-space:nowrap}#sl .on{background:#111;color:#fff}#sl .on small{color:#fff}#sl sup,#card sup{font-size:.65em;line-height:0}
 #card .rnd{width:auto;padding:0 14px}
 .fine{font-size:14px;color:var(--grey);margin:0}
 .fine a{color:inherit}
@@ -69,25 +72,27 @@ header,#tabs{grid-column:1/-1}h1{font-size:40px}#board{grid-column:1;grid-row:3/
 </style></head><body>
 <main>
 <header><h1>Flow field golf</h1><button id="q" class="rough" aria-label="How to play" aria-haspopup="dialog">???</button></header>
-<div id="tabs"><button class="rough" data-m="0">Aim the ball</button><button class="rough" data-m="1">Write the equation</button><button class="rough" data-m="2">Dig the hole</button></div>
+<div id="tabs"><button class="rough" data-m="0">Aim the ball</button><button class="rough" data-m="3">Three holes</button><button class="rough" data-m="1">Write the equation</button><button class="rough" data-m="2">Dig the hole</button></div>
 <div id="eq" class="rough"></div>
 <div id="board"><canvas id="c" tabindex="0" role="application" aria-label="Grid from minus 5 to 5. Arrow keys move the ball or the hole, Enter releases."></canvas></div>
 <div id="ctl" class="row">
  <span id="pos"></span>
  <button id="go" class="rough">Release</button>
  <button id="next" class="rough" hidden>Next hole</button>
+ <button id="again" class="rough" hidden>Same flow, new holes</button>
+ <button id="tell" class="rough" hidden>Tell me the secret</button>
  <button id="arrows" class="rough" hidden>Show the arrows</button>
  <button id="clear" class="rough" hidden>Erase trails</button>
 </div>
 <div id="say"><svg id="guy" viewBox="0 0 92 100" aria-hidden="true"></svg><p id="line" aria-live="polite"></p></div>
 <div id="pad" hidden></div>
-<div id="holes"><div id="card"></div></div>
+<div id="holes"><div id="card"></div><div id="saved" hidden><h2>Saved flows</h2><div id="sl"></div></div></div>
 
 </main>
 <footer>
 <div id="maker"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M19 46Q18 67 40 68Q62 67 61 46Q61 25 40 25Q19 25 19 46Z"/><g class="hair"><path d="M68.8 57.3A3.6 3.6 0 0 1 63.7 55.6A3.6 3.6 0 0 1 66.1 51.2A3.6 3.6 0 0 1 69.7 54.1Q69.2 53.2 66.1 54.1"/><path d="M70.2 49.3A3.9 3.9 0 0 1 65.8 45.5A3.9 3.9 0 0 1 70.1 42.2A3.9 3.9 0 0 1 72.4 46.6Q71.9 45.0 69.5 45.1"/><path d="M70.9 37.8A3.5 3.5 0 0 1 68.7 42.4A3.5 3.5 0 0 1 64.8 39.6A3.5 3.5 0 0 1 68.0 36.6Q68.9 37.0 68.3 39.8"/><path d="M62.3 28.4A3.5 3.5 0 0 1 67.5 29.1A3.5 3.5 0 0 1 66.1 33.8A3.5 3.5 0 0 1 62.1 31.6Q64.5 30.3 65.2 31.5"/><path d="M58.2 21.5A3.8 3.8 0 0 1 63.3 23.8A3.8 3.8 0 0 1 60.4 28.1A3.8 3.8 0 0 1 57.0 24.7Q59.5 23.8 60.0 24.4"/><path d="M57.3 17.7A4.0 4.0 0 0 1 56.9 23.6A4.0 4.0 0 0 1 51.5 22.3A4.0 4.0 0 0 1 53.6 17.7Q55.1 18.2 54.7 20.4"/><path d="M49.2 13.4A4.0 4.0 0 0 1 49.6 19.4A4.0 4.0 0 0 1 44.1 18.7A4.0 4.0 0 0 1 45.7 13.8Q47.3 14.3 47.0 16.6"/><path d="M38.6 19.3A3.4 3.4 0 0 1 37.0 14.5A3.4 3.4 0 0 1 41.7 13.9A3.4 3.4 0 0 1 41.5 18.2Q41.7 16.2 40.3 15.4"/><path d="M29.7 15.9A3.5 3.5 0 0 1 34.4 13.6A3.5 3.5 0 0 1 35.7 18.3A3.5 3.5 0 0 1 31.2 18.6Q33.2 16.6 33.1 16.4"/><path d="M25.6 24.5A3.6 3.6 0 0 1 21.2 21.4A3.6 3.6 0 0 1 24.7 17.9A3.6 3.6 0 0 1 27.3 21.7Q26.9 20.4 24.7 20.7"/><path d="M15.6 23.2A3.6 3.6 0 0 1 20.7 21.6A3.6 3.6 0 0 1 21.2 26.5A3.6 3.6 0 0 1 16.8 26.2Q18.9 24.3 19.6 23.8"/><path d="M12.3 28.1A3.9 3.9 0 0 1 18.1 28.4A3.9 3.9 0 0 1 16.9 33.7A3.9 3.9 0 0 1 12.3 31.6Q14.8 30.2 14.9 30.4"/><path d="M10.9 34.8A3.3 3.3 0 0 1 15.0 37.5A3.3 3.3 0 0 1 11.9 40.8A3.3 3.3 0 0 1 9.4 37.4Q11.7 36.7 12.6 38.7"/><path d="M9.5 50.0A3.3 3.3 0 0 1 7.5 45.6A3.3 3.3 0 0 1 11.9 44.5A3.3 3.3 0 0 1 12.2 48.7Q12.2 46.7 11.1 47.3"/><path d="M13.3 50.5A3.8 3.8 0 0 1 14.6 56.0A3.8 3.8 0 0 1 9.4 56.3A3.8 3.8 0 0 1 10.0 51.5Q11.8 51.8 11.4 53.5"/><path d="M66.2 47.4A3.6 3.6 0 0 1 62.9 51.6A3.6 3.6 0 0 1 59.6 47.9A3.6 3.6 0 0 1 63.5 45.6Q64.1 45.9 62.4 47.5"/><path d="M60.3 45.4A3.9 3.9 0 0 1 60.5 39.6A3.9 3.9 0 0 1 65.8 40.8A3.9 3.9 0 0 1 63.8 45.3Q64.3 42.9 62.5 41.7"/><path d="M64.1 35.8A3.5 3.5 0 0 1 59.2 37.3A3.5 3.5 0 0 1 58.7 32.5A3.5 3.5 0 0 1 63.1 32.9Q63.0 32.7 60.2 34.0"/><path d="M53.8 29.9A3.3 3.3 0 0 1 57.5 26.7A3.3 3.3 0 0 1 59.9 30.6A3.3 3.3 0 0 1 55.9 32.1Q57.5 29.9 56.7 30.5"/><path d="M49.9 27.6A3.9 3.9 0 0 1 51.8 22.2A3.9 3.9 0 0 1 56.5 24.8A3.9 3.9 0 0 1 53.3 28.6Q54.3 26.1 54.0 25.5"/><path d="M44.0 24.3A3.3 3.3 0 0 1 46.0 19.8A3.3 3.3 0 0 1 49.8 22.3A3.3 3.3 0 0 1 46.9 25.3Q47.9 23.0 46.6 23.3"/><path d="M39.4 24.8A3.3 3.3 0 0 1 36.4 20.9A3.3 3.3 0 0 1 40.5 18.9A3.3 3.3 0 0 1 41.7 22.9Q41.6 21.2 39.0 21.0"/><path d="M36.9 22.8A3.4 3.4 0 0 1 32.1 24.5A3.4 3.4 0 0 1 31.4 19.9A3.4 3.4 0 0 1 35.7 20.0Q35.7 19.9 34.3 21.9"/><path d="M24.4 22.5A4.0 4.0 0 0 1 30.1 24.2A4.0 4.0 0 0 1 27.6 29.1A4.0 4.0 0 0 1 23.6 26.0Q26.1 24.9 27.2 26.2"/><path d="M25.2 27.5A3.5 3.5 0 0 1 24.6 32.6A3.5 3.5 0 0 1 20.1 31.3A3.5 3.5 0 0 1 22.1 27.4Q23.4 27.7 23.4 30.7"/><path d="M16.1 31.8A3.9 3.9 0 0 1 21.7 33.1A3.9 3.9 0 0 1 19.6 38.1A3.9 3.9 0 0 1 15.4 35.3Q18.0 34.1 19.0 34.9"/><path d="M19.5 40.2A3.5 3.5 0 0 1 17.4 44.9A3.5 3.5 0 0 1 13.4 42.2A3.5 3.5 0 0 1 16.6 39.0Q17.5 39.4 17.1 41.1"/><path d="M19.8 50.2A3.8 3.8 0 0 1 14.5 52.4A3.8 3.8 0 0 1 13.5 47.2A3.8 3.8 0 0 1 18.3 47.1Q18.2 47.1 16.8 48.6"/><path d="M57.9 38.6A3.3 3.3 0 0 1 53.3 36.7A3.3 3.3 0 0 1 55.8 32.8A3.3 3.3 0 0 1 58.9 35.7Q58.6 34.7 56.5 35.8"/><path d="M56.6 31.1A3.5 3.5 0 0 1 52.5 34.2A3.5 3.5 0 0 1 50.4 29.9A3.5 3.5 0 0 1 54.6 28.7Q54.9 28.9 53.8 30.3"/><path d="M48.4 24.9A3.9 3.9 0 0 1 51.0 30.2A3.9 3.9 0 0 1 45.8 31.7A3.9 3.9 0 0 1 45.3 26.7Q47.4 26.7 48.2 28.9"/><path d="M40.4 30.5A3.8 3.8 0 0 1 39.5 24.9A3.8 3.8 0 0 1 44.8 25.0A3.8 3.8 0 0 1 43.8 29.7Q44.1 27.4 42.9 27.6"/><path d="M40.4 27.4A3.3 3.3 0 0 1 36.0 29.5A3.3 3.3 0 0 1 34.8 25.1A3.3 3.3 0 0 1 39.0 24.8Q39.1 24.7 37.3 26.7"/><path d="M29.0 31.1A3.4 3.4 0 0 1 29.2 26.1A3.4 3.4 0 0 1 33.8 27.1A3.4 3.4 0 0 1 32.1 31.1Q32.7 28.8 31.7 28.6"/><path d="M30.6 32.9A4.0 4.0 0 0 1 24.8 33.7A4.0 4.0 0 0 1 25.0 28.3A4.0 4.0 0 0 1 29.9 29.4Q29.6 29.2 27.2 30.7"/><path d="M20.3 37.1A3.5 3.5 0 0 1 24.1 33.6A3.5 3.5 0 0 1 26.7 37.6A3.5 3.5 0 0 1 22.6 39.3Q24.2 37.0 24.5 36.1"/></g><path d="M33 45v3M47 45v3M33 55Q40 61 47 55"/></svg>
 <!-- EDIT ME: put your name in place of XYZ, and your link in place of the # in href, then add target="_blank" after it so it opens in a new tab -->
-<p>Hi, I'm Adi. Any feedback or suggestions? <a href="https://adithyanarayan101.github.io/">Reach out!</a></p></div>
+<p>This game was created by Adi. Any feedback or suggestions? <a href="#">Reach out!</a></p></div>
 <p class="fine">Font: <a target="_blank" rel="noopener" href="https://github.com/ipython/xkcd-font">xkcd Script</a>, copyright ipython/xkcd-font contributors, used under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>, which also disclaims warranties. Changed: cut down to the characters used here. This game is a non-commercial fan project, not made or endorsed by xkcd.</p></footer>
 <div id="help" hidden><div id="hbox" class="rough" role="dialog" aria-modal="true" aria-labelledby="ht"><h2 id="ht"></h2><ul id="hl"></ul><button id="hx" class="rough">Got it</button></div></div>
 <script>
@@ -234,14 +239,42 @@ function randomDig(){
   if(!/x|y/.test(a.s+b.s))continue;var l={e:[a.s,b.s],f:f,t:pick(RL),r:1};if(starts(l).length>12)return l}
  return DIG[3];
 }
+// ---------- "three holes": one equation, one ball per hole. a = the idea revealed at the end ----------
+var TRI=[
+{e:['1','−1'],f:function(x,y){return[1,-1]},t:"One equation, three holes, one ball each. This one is a warm-up.",a:"Every path is the same line, slid sideways."},
+{e:['1','x'],f:function(x,y){return[1,x]},t:"Learn the shape once and you can use it three times.",a:"Every path is the same parabola, moved up or down."},
+{e:['−y','x'],f:function(x,y){return[-y,x]},t:"Something about the ball never changes here. Find it and this is easy.",a:"The distance from the center never changes."},
+{e:['1','−y'],f:function(x,y){return[1,-y]},t:"The ball is always in a hurry to get to the x-axis, until it's nearly there.",a:"Every second, y shrinks by the same fraction."},
+{e:['1','2 cos(x)'],f:function(x,y){return[1,2*C(x)]},t:"It wiggles, but it wiggles the same way every time.",a:"Every path is the same wave, moved up or down."},
+{e:['x','−y'],f:function(x,y){return[x,-y]},t:"Try multiplying things. I've said too much.",a:"x times y never changes along a path."},
+{e:['−x/4 − y','x − y/4'],f:function(x,y){return[-x/4-y,x-y/4]},t:"Round and round and in and in.",a:"Each lap brings it closer to the center by the same fraction."},
+{e:['y','−sin(x)'],f:function(x,y){return[y,-S(x)]},t:"The pendulum again. This time you have to hit it three times.",a:"y*y/2 − cos(x) never changes. That's the energy."},
+{e:['sin(y)','sin(x)'],f:function(x,y){return[S(y),S(x)]},t:"There's a secret in here. It has two cosines in it.",a:"cos(x) − cos(y) never changes along a path."},
+{e:['y','x − x<sup>3</sup>/4'],f:function(x,y){return[y,x-x*x*x/4]},t:"Two valleys, one hill, three holes. Good luck.",a:"It has a fixed amount of energy, so it can only cross the hill if it starts with enough."}
+];
+// ---------- saved flows are stored as plain text, e.g. ["y","x − x^3/4"], and read back by parse() ----------
+function plain(e){return e.map(function(s){return s.replace(/<sup>(\d)<\/sup>/g,'^$1')})}
+function pretty(s){return s.replace(/\^(\d)/g,'<sup>$1</sup>')}
+function flow(e){var a=parse(e[0]),b=parse(e[1]);return a&&b?function(x,y){return[a.f(x,y),b.f(x,y)]}:null}
+function nextHole(l,old,seen){ // reachable, not too easy, away from earlier holes and from trails already on the grid
+ var i,h,v,o,best=null,bo=9,t0=Date.now();
+ for(i=0;i<140;i++){h=[Math.round((Math.random()*7-3.5)*2)/2,Math.round((Math.random()*7-3.5)*2)/2];v=l.f(h[0],h[1]);
+  if(!(Math.hypot(v[0],v[1])>.4)||old.some(function(q){return Math.hypot(q[0]-h[0],q[1]-h[1])<1.8}))continue;
+  if(seen.some(function(p){return p.some(function(q){return Math.hypot(q[0]-h[0],q[1]-h[1])<.6})}))continue;
+  if(!trace(l.f,h[0],h[1],null,-1).p.some(function(q){return Math.hypot(q[0]-h[0],q[1]-h[1])>4&&Math.abs(q[0])<4.9&&Math.abs(q[1])<4.9}))continue;
+  o=odds({f:l.f,h:h,n:3});if(o>.018&&o<.17)return h;
+  if(o>0&&Math.abs(o-.08)<bo){bo=Math.abs(o-.08);best=h}
+  if(best&&Date.now()-t0>150)break}
+ return best||(old.length?nextHole(l,[],[]):[2,1]);
+}
 // ---------- state ----------
 var $=function(i){return document.getElementById(i)},cv=$('c'),g=cv.getContext('2d'),W=0,U=0,O=0,bg=null;
 var M=0,lv,cur=0,balls=[],tries=0,trails=[],run=null,won=false,showF=false,sink=0,parts=[],scold=0;
-var LIST=[HOLES,EQS,DIG],mem=[{b:{},c:0},{b:{},c:0,q:{}},{b:{},c:0}];
+var LIST=[HOLES,EQS,DIG,TRI],rd=null,wait=false,mem=[{b:{},c:0},{b:{},c:0,q:{}},{b:{},c:0},{b:{},c:0,s:[]}];
 try{var sv=JSON.parse(localStorage.getItem('flowgolf')||'{}');mem[0]={b:sv.b||{},c:sv.c|0};
- if(sv.e)mem[1]={b:sv.e.b||{},c:sv.e.c|0,q:sv.e.q||{}};if(sv.h)mem[2]={b:sv.h.b||{},c:sv.h.c|0};M=[0,1,2].indexOf(sv.m)<0?0:sv.m}catch(e){}
+ if(sv.e)mem[1]={b:sv.e.b||{},c:sv.e.c|0,q:sv.e.q||{}};if(sv.h)mem[2]={b:sv.h.b||{},c:sv.h.c|0};if(sv.t)mem[3]={b:sv.t.b||{},c:sv.t.c|0,s:(Array.isArray(sv.t.s)?sv.t.s:[]).filter(function(z){return z&&z.e&&z.e.length==2&&flow(z.e)}).map(function(z){return{e:z.e.map(String),b:+z.b||0}})};M=[0,1,2,3].indexOf(sv.m)<0?0:sv.m}catch(e){}
 mem.forEach(function(m,i){m.c=Math.max(0,Math.min(LIST[i].length-1,m.c))});
-function save(){if(cur>=0)mem[M].c=cur;try{localStorage.setItem('flowgolf',JSON.stringify({b:mem[0].b,c:mem[0].c,e:mem[1],h:mem[2],m:M}))}catch(e){}}
+function save(){if(cur>=0)mem[M].c=cur;try{localStorage.setItem('flowgolf',JSON.stringify({b:mem[0].b,c:mem[0].c,e:mem[1],h:mem[2],t:mem[3],m:M}))}catch(e){}}
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function num(v){v=Math.abs(v)<.05?0:v;return(v<0?'−':'')+Math.abs(v).toFixed(1)}
 // ---------- the stick figure ----------
@@ -315,7 +348,7 @@ function draw(){
  g.save();g.beginPath();g.rect(0,0,W,W);g.clip();
  if(showF)field();
  trails.forEach(function(set,i){var last=i==trails.length-1&&!run,ok=set.every(function(t){return t.end=='in'});set.forEach(function(t){
-  g.strokeStyle=ok?'#111':last?'#777':'#b4b4b4';g.lineWidth=last?2.2:1.6;g.setLineDash(ok?[]:[2,6]);path(t.p,0,t.p.length-1);g.stroke();g.setLineDash([]);
+  ok=ok&&(M!=3||won||!!run);g.strokeStyle=ok&&(M!=3||last)?'#111':last?'#777':'#b4b4b4';g.lineWidth=last?2.2:1.6;g.setLineDash(ok?[]:[2,6]);path(t.p,0,t.p.length-1);g.stroke();g.setLineDash([]);
   if(!ok){g.beginPath();g.arc(X(t.p[0][0]),Y(t.p[0][1]),3,0,7);g.fillStyle=last?'#777':'#b4b4b4';g.fill()}})});
  var hx=X(lv.h[0]),hy=Y(lv.h[1]),r=R*U;
  blob(g,hx,hy,Math.max(r,7),.7,3);g.fillStyle='#111';g.fill();
@@ -335,21 +368,26 @@ function draw(){
 var HELP=[
 ["Aim the ball",["The equation is the ball's velocity at every point on the grid.","Tap to place the ball. Drag anywhere to fine-tune it.","Start outside the red circle, then press Release.","Touching the hole at any speed counts. Leave the grid and the ball is gone.","The small number under each hole is your fewest tries."]],
 ["Write the equation",["Give the ball a velocity. Use the buttons, or tap dx/dt or dy/dt to type with your keyboard.","If there's more than one ball, they all follow the same equation and all have to go in.","Stay out of the ponds, the bees and the geese.","You can use x, y, numbers, + − * / ^, sin, cos, exp, sqrt and abs.","Your score is how many symbols you use, and low is good. Brackets and * are free.","The small number under each hole is your fewest symbols."]],
-["Dig the hole",["The equation is the ball's velocity. Work out where the ball will go.","Tap to place the hole there. Drag anywhere to fine-tune it.","The hole has to be outside the red circle. Then press Release.","If you miss, the equation stays but the ball gets a new start. Old trails are clues.","The small number under each hole is your fewest tries."]]];
+["Dig the hole",["The equation is the ball's velocity. Work out where the ball will go.","Tap to place the hole there. Drag anywhere to fine-tune it.","The hole has to be outside the red circle. Then press Release.","If you miss, the equation stays but the ball gets a new start. Old trails are clues.","The small number under each hole is your fewest tries."]],
+["Three holes",["You get one equation, three holes and one ball for each.","Hit or miss, the hole moves and the equation stays. Old trails show you how the ball moves.","A hit scores more the farther away you start. The number next to Release is what the shot is worth.","Tap to place the ball, drag to fine-tune it. Start outside the red circle.","Sink all three and you find out the secret of the equation.","Didn't get all three? Try the same flow again with new holes, or save it for later.","The small number under each equation is your best score. Playing again gives you new holes."]]];
 function help(on){if(on){$('ht').textContent=HELP[M][0];$('hl').innerHTML=HELP[M][1].map(function(t){return'<li>'+t+'</li>'}).join('')}$('help').hidden=!on;$(on?'hx':'q').focus()}
 var act=null;
 function eqs(){return M==1?[parse($('dx').value),parse($('dy').value)]:null}
 function ui(){
  var p=eqs(),n=LIST[M].length;
- $('pos').textContent=M==1?(p[0]&&p[1]?'symbols: '+(p[0].n+p[1].n):'symbols: ?')+' (par '+lv.par+')':M==2?'hole: ('+num(lv.h[0])+', '+num(lv.h[1])+')':'start: ('+num(balls[0][0])+', '+num(balls[0][1])+')';
- $('go').hidden=won;$('go').disabled=!!run;$('next').hidden=!won;$('arrows').hidden=!won;$('arrows').textContent=showF?'Hide the arrows':'Show the arrows';
- $('clear').hidden=won||!!run||!trails.length;
- $('next').textContent=cur<0?'Another one':cur==n-1?'Random hole':'Next hole';
+ $('pos').textContent=M==1?(p[0]&&p[1]?'symbols: '+(p[0].n+p[1].n):'symbols: ?')+' (par '+lv.par+')':M==2?'hole: ('+num(lv.h[0])+', '+num(lv.h[1])+')':(M==3?'(':'start: (')+num(balls[0][0])+', '+num(balls[0][1])+')'+(M==3?' worth '+worth():'');
+ var over=won||wait;$('go').hidden=over;$('go').disabled=!!run;$('next').hidden=!over;$('arrows').hidden=!(M==3?over&&rd.k==2:won);$('arrows').textContent=showF?'Hide the arrows':'Show the arrows';
+ $('clear').hidden=over||!!run||!trails.length;
+ if(M==3){$('pt').textContent='hole '+(rd.k+1)+' of 3, '+rd.pts+' points';$('sf').textContent=savedAt()<0?'Save this flow':'Remove from saved';$('sf').onclick=toggleSave}
+ var end=M==3&&over&&rd.k==2;$('again').hidden=!end;$('tell').hidden=!(end&&lv.a&&rd.hits<3&&!rd.told);
+ $('next').textContent=M==3&&rd.k<2?'Hole '+(rd.k+2)+' of 3':cur<-1?'Random flow':cur<0?'Another one':cur==n-1?'Random hole':M==3?'Next equation':'Next hole';
 }
 function card(){
  var b=mem[M].b;
- $('card').innerHTML=LIST[M].map(function(h,i){return'<button class="rough'+(i==cur?' on':'')+'" data-i="'+i+'" aria-label="Hole '+(i+1)+(b[i]?', best '+(+b[i]):'')+'">'+(i+1)+'<small>'+(+b[i]||'–')+'</small></button>'}).join('')+'<button class="rough rnd'+(cur<0?' on':'')+'" data-i="-1">Random hole</button>';
- [].forEach.call($('tabs').children,function(t,i){t.className='rough'+(i==M?' on':'');t.setAttribute('aria-pressed',i==M)});
+ $('card').innerHTML=LIST[M].map(function(h,i){return'<button class="rough'+(i==cur?' on':'')+'" data-i="'+i+'" aria-label="Hole '+(i+1)+(b[i]?', best '+(+b[i]):'')+'">'+(i+1)+'<small>'+(+b[i]||'–')+'</small></button>'}).join('')+'<button class="rough rnd'+(cur==-1?' on':'')+'" data-i="-1">'+(M==3?'Random flow':'Random hole')+'</button>';
+ var s=M==3?mem[3].s:[];$('saved').hidden=!s.length;
+ $('sl').innerHTML=s.map(function(z,k){return'<button class="rough'+(cur==-2-k?' on':'')+'" data-i="'+(-2-k)+'"><span>('+z.e.map(pretty).join(', ')+')</span><small>'+(z.b?'best '+z.b:'–')+'</small></button>'}).join('');
+ [].forEach.call($('tabs').children,function(t,i){i=+t.dataset.m;t.className='rough'+(i==M?' on':'');t.setAttribute('aria-pressed',i==M)});
  $('pad').hidden=M!=1;document.body.className=M==1?'eqm':'';
  var m=$('board').parentNode; // equation mode: grid, comment, equation, Release, keys
  if(M==1&&$('board').nextElementSibling!=$('say')){m.insertBefore($('say'),$('ctl'));m.insertBefore($('eq'),$('ctl'))}
@@ -365,14 +403,45 @@ function legal(x,y,o,n){ // clamp to grid, push out of the no-go circle around o
  return[Math.round(x*10)/10,Math.round(y*10)/10,0];
 }
 function put(x,y){
- if(run||won||M==1)return;var p=legal(x,y,M==2?balls[0]:lv.h,lv.n);
+ if(run||won||wait||M==1)return;var p=legal(x,y,M==2?balls[0]:lv.h,lv.n);
  if(M==2)lv.h=[p[0],p[1]];else balls=[[p[0],p[1]]];
  if(p[2]&&!scold){scold=1;say(M==2?"Nice try. The hole has to be outside the red circle.":"Nice try. You can't start inside the red circle.")}ui();draw();
 }
 function newStart(){balls=[pick(lv.st)];var h=legal(lv.h[0],lv.h[1],balls[0],lv.n);lv.h=[h[0],h[1]]}
-function load(i){
- cur=i;tries=0;trails=[];run=null;won=false;showF=false;sink=0;parts=[];scold=0;act=null;
+function worth(){return Math.round(Math.hypot(balls[0][0]-lv.h[0],balls[0][1]-lv.h[1])*10)}
+function advance(){ // three holes: same equation, new hole
+ rd.k++;won=wait=false;sink=0;parts=[];lv.h=nextHole(lv,rd.old,trails.map(function(t){return t[0].p}));rd.old.push(lv.h);
+ var b=legal(balls[0][0],balls[0][1]);balls=[[b[0],b[1]]];
+ say(rd.k==1?"Same equation, new hole. What did the last shot tell you?":"Last ball. By now you two should know each other.");ui();size();
+}
+function toward(v){var a=Math.abs(v[0]),b=Math.abs(v[1]),h=v[0]>0?'right':'left',u=v[1]>0?'up':'down';return a>2.4*b?h:b>2.4*a?u:u+' and '+h}
+function finish3(r){
+ var hit=r.end=='in',w=worth(),t,q,b=mem[3].b;
+ if(hit){rd.hits++;rd.pts+=w;won=true;t="In! That's "+w+" points."}
+ else{wait=true;q=r.p.reduce(function(a,c){return Math.hypot(c[0]-lv.h[0],c[1]-lv.h[1])<Math.hypot(a[0]-lv.h[0],a[1]-lv.h[1])?c:a});
+  t=r.p.length<2?"It never moved.":"Missed by "+Math.max(.01,r.best-R).toFixed(r.best-R<.1?2:1)+". At its closest, ("+num(q[0])+", "+num(q[1])+"), it was going "+toward(lv.f(q[0],q[1]))+"."}
+ if(rd.k==2){t=(hit?"In! ":"Missed. ")+rd.hits+" of 3, "+rd.pts+" points."+(rd.hits==3?(lv.a?" The secret: "+lv.a:" You understood that better than I did."):lv.a?" Sink all three and I'll tell you the secret.":" Want another go at it?");
+  rd.top=Math.max(rd.top,rd.pts);if(cur>=0&&rd.pts>(b[cur]||0))b[cur]=rd.pts;
+  var k=savedAt();if(k>=0)mem[3].s[k].b=Math.max(mem[3].s[k].b,rd.pts);save();card()}
+ say(t,hit?'win':'sad');if(hit)cheer();else draw();ui();
+}
+function savedAt(){var e=plain(lv.e).join('|');for(var k=0;k<mem[3].s.length;k++)if(mem[3].s[k].e.join('|')==e)return k;return-1}
+function toggleSave(){
+ var k=savedAt(),s=mem[3].s;
+ if(k>=0){s.splice(k,1);if(cur<-1)cur=-1;say("Gone from your saved flows. Tap again if that was a mistake.")}
+ else{s.push({e:plain(lv.e),b:cur>=0?mem[3].b[cur]||0:rd.top||0});say(s.length==1?"Saved. It's at the bottom of the page, with new holes every time.":"Saved with the others.")}
+ save();card();ui();
+}
+function load(i,again){
+ var was=lv,top=again&&rd?rd.top:0;cur=i;wait=false;tries=0;trails=[];run=null;won=false;showF=false;sink=0;parts=[];scold=0;act=null;
  if(M==0){lv=i<0?randomHole():HOLES[i];var b=legal(lv.h[0]>0?-3:3,lv.h[1]>0?-3:3);balls=[[b[0],b[1]]]}
+ else if(M==3){var z,k=mem[3].s[-2-i],own;
+  if(again)z=was;
+  else if(k){own=TRI.filter(function(q){return plain(q.e).join('|')==k.e.join('|')})[0];z=own||{e:k.e.map(pretty),f:flow(k.e),t:"Back for more. Same flow, brand new holes."}}
+  else z=i<0?randomHole():TRI[i];
+  lv={e:z.e,f:z.f,t:again?"Same flow, new holes. This time it's personal.":i==-1?z.t+" Three holes, as usual.":z.t,a:z.a,n:3};
+  lv.h=i==-1&&!again?z.h:nextHole(lv,[],[]);rd={k:0,hits:0,pts:0,old:[lv.h],top:top||0};
+  var y=legal(lv.h[0]>0?-3:3,lv.h[1]>0?-3:3);balls=[[y[0],y[1]]]}
  else if(M==1){lv=i<0?randomEq():EQS[i];balls=lv.b;lv.n=0}
  else{var d=i<0?randomDig():DIG[i];lv={e:d.e,f:d.f,t:d.t,n:3,h:[0,0]};lv.st=starts(lv);newStart()}
  if(M==1){
@@ -381,8 +450,8 @@ function load(i){
   $('dx').value=q[0];$('dy').value=q[1];focusOn($('dx'));
   ['dx','dy'].forEach(function(k){var f=$(k);f.onfocus=function(){focusOn(f)};f.oninput=function(){f.dataset.used=1;edited()};
    // tapping a line brings up the device keyboard; the on-page keys keep it away
-   f.addEventListener('pointerdown',function(){if(f.getAttribute('inputmode')=='none'){f.setAttribute('inputmode','text');if(document.activeElement==f)f.blur()}});f.onkeydown=function(e){if(e.key=='Enter'){e.preventDefault();won?$('next').click():release()}}});
- }else $('eq').innerHTML='<div>dx/dt = '+lv.e[0]+'</div><div>dy/dt = '+lv.e[1]+'</div>';
+   f.addEventListener('pointerdown',function(){if(f.getAttribute('inputmode')=='none'){f.setAttribute('inputmode','text');if(document.activeElement==f)f.blur()}});f.onkeydown=function(e){if(e.key=='Enter'){e.preventDefault();won||wait?$('next').click():release()}}});
+ }else $('eq').innerHTML='<div>dx/dt = '+lv.e[0]+'</div><div>dy/dt = '+lv.e[1]+'</div>'+(M==3?'<div id="prog"><span id="pt"></span> <button id="sf"></button></div>':'');
  say(lv.t);card();ui();size();save();
 }
 function focusOn(f){act=f;$('dx').className=f.id=='dx'?'act':'';$('dy').className=f.id=='dy'?'act':''}
@@ -391,7 +460,7 @@ function edited(){ // changing the equation after a win lets you go for a shorte
  if(won){won=false;showF=false;sink=0;parts=[];draw()}ui();
 }
 function release(){
- if(run||won)return;var f=lv.f,sym=0;
+ if(run||won||wait)return;var f=lv.f,sym=0;
  if(M==1){var p=eqs();if(!p[0]||!p[1])return say("I can't read d"+(p[0]?'y':'x')+"/dt. Is a bracket or a number missing?",'sad');
   f=function(x,y){return[p[0].f(x,y),p[1].f(x,y)]};lv.f=f;sym=p[0].n+p[1].n;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();$('board').scrollIntoView({block:'nearest'})}
  tries++;run={rs:balls.map(function(b){return trace(f,b[0],b[1],lv.h,1,lv.haz,M==1?1e-3:0)}),i:balls.map(function(){return 0}),t:0,last:0,sym:sym};
@@ -419,19 +488,23 @@ function why(r){
 }
 function finish(){
  var u=run,rs=u.rs,b=mem[M].b;run=null;trails.push(rs);if(trails.length>(M==1?6:12))trails.shift();
+ if(M==3)return finish3(rs[0]);
  var bad=rs.filter(function(r){return r.end!='in'});
  if(!bad.length){won=true;var sc=M==1?u.sym:tries;if(cur>=0&&(!b[cur]||sc<b[cur]))b[cur]=sc;save();card();
   if(M==1){var d=sc-lv.par,w=sc+' symbol'+(sc==1?'':'s');
    say("It works! "+w+", par "+lv.par+". "+(d<0?"Under par. Newton would be annoyed.":d==0?"Exactly par.":"Edit it if you think you can go shorter."),'win')}
   else say(tries==1?(M==2?"First try! You saw the future, and it was a hole.":pick(["Hole in one! Either you can solve differential equations in your head or you're very lucky.","Hole in one. Please report to the math department."])):"It's in, after "+tries+" tries."+(tries>9?" Science is mostly persistence.":tries>4?" The first few were calibration.":" Very respectable."),'win');
-  var i,a;for(i=0;i<26&&!calm;i++){a=i/26*6.283;parts.push({x:X(lv.h[0]),y:Y(lv.h[1]),vx:C(a)*(1.5+i%3),vy:S(a)*(1.5+i%3)-1,c:i%3?'#111':'#d8271c'})}
-  if(calm){sink=1;draw()}else requestAnimationFrame(party);
+  cheer();
  }else{
   var got=rs.length-bad.length,m=(bad[0].best-R);
   if(M==2){say((m<.35?"Aaaargh. Missed by "+Math.max(.01,m).toFixed(2)+".":"Not even close: it missed by "+m.toFixed(1)+".")+" Same equation, new start.",'sad');newStart();size()}
   else say((rs.length>1?got+" of "+rs.length+" went in. ":"")+why(bad[0]),'sad');
   draw()}
  ui();
+}
+function cheer(){
+  var i,a;for(i=0;i<26&&!calm;i++){a=i/26*6.283;parts.push({x:X(lv.h[0]),y:Y(lv.h[1]),vx:C(a)*(1.5+i%3),vy:S(a)*(1.5+i%3)-1,c:i%3?'#111':'#d8271c'})}
+  if(calm){sink=1;draw()}else requestAnimationFrame(party);
 }
 function party(){sink+=.03;parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.09});if(sink>1.6)parts=[];draw();if(won&&sink<=1.6)requestAnimationFrame(party)}
 // ---------- keypad ----------
@@ -450,18 +523,21 @@ $('pad').onclick=function(e){
 // ---------- input: tap places, touch-drag moves the piece without covering it ----------
 var pd=null;
 function at(e){var b=cv.getBoundingClientRect();return[(e.clientX-b.left-O)/U-L,L-(e.clientY-b.top-O)/U]}
-cv.addEventListener('pointerdown',function(e){if(run||won||M==1)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}pd={x:e.clientX,y:e.clientY,b:(M==2?lv.h:balls[0]).slice(),m:false,t:e.pointerType};if(pd.t=='mouse'){var p=at(e);put(p[0],p[1])}});
+cv.addEventListener('pointerdown',function(e){if(run||won||wait||M==1)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}pd={x:e.clientX,y:e.clientY,b:(M==2?lv.h:balls[0]).slice(),m:false,t:e.pointerType};if(pd.t=='mouse'){var p=at(e);put(p[0],p[1])}});
 cv.addEventListener('pointermove',function(e){if(!pd)return;if(pd.t=='mouse'){var p=at(e);return put(p[0],p[1])}
  var dx=e.clientX-pd.x,dy=e.clientY-pd.y;if(!pd.m&&Math.hypot(dx,dy)<7)return;pd.m=true;put(pd.b[0]+dx/U,pd.b[1]-dy/U)});
 cv.addEventListener('pointerup',function(e){if(pd&&pd.t!='mouse'&&!pd.m){var p=at(e);put(p[0],p[1])}pd=null});
 cv.addEventListener('pointercancel',function(){pd=null});
 cv.addEventListener('keydown',function(e){var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key],s=e.shiftKey?.5:.1,o=M==2?lv.h:balls[0];
- if(k&&M!=1){e.preventDefault();put(o[0]+k[0]*s,o[1]+k[1]*s)}else if(e.key=='Enter'){e.preventDefault();won?$('next').click():release()}});
+ if(k&&M!=1){e.preventDefault();put(o[0]+k[0]*s,o[1]+k[1]*s)}else if(e.key=='Enter'){e.preventDefault();won||wait?$('next').click():release()}});
 $('go').onclick=release;
 $('q').onclick=function(){help(true)};$('hx').onclick=function(){help(false)};
 $('help').onclick=function(e){if(e.target==this)help(false)};
 window.addEventListener('keydown',function(e){if($('help').hidden)return;if(e.key=='Escape')help(false);if(e.key=='Tab'){e.preventDefault();$('hx').focus()}});
-$('next').onclick=function(){load(cur<0||cur==LIST[M].length-1?-1:cur+1)};
+$('again').onclick=function(){load(cur,true)};
+$('tell').onclick=function(){rd.told=1;say("Fine. The secret: "+lv.a);ui()};
+$('sl').onclick=function(e){var b=e.target.closest('button');if(b)load(+b.dataset.i)};
+$('next').onclick=function(){if(M==3&&rd.k<2)return advance();load(cur<0||cur==LIST[M].length-1?-1:cur+1)};
 $('arrows').onclick=function(){showF=!showF;ui();draw()};
 $('clear').onclick=function(){trails=[];ui();draw()};
 $('card').onclick=function(e){var b=e.target.closest('button');if(b)load(+b.dataset.i)};
